@@ -1,5 +1,7 @@
 # Drought impact on crops in southern Oltenia, 2024: a field-by-field analysis
 
+[![tests](https://github.com/lefterpatrickandrei-sketch/atlas-seceta-2024/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/lefterpatrickandrei-sketch/atlas-seceta-2024/actions/workflows/tests.yml)
+
 In summer 2024, southern Oltenia (Romania) got 72% of its normal rainfall and 23 days above 35 °C. I wanted to know how much the crops actually lost, field by field, and what explains the differences between fields.
 
 Everything here uses open European data and ran at zero cost (Google Earth Engine, Colab, a local PC).

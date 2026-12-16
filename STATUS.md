@@ -95,4 +95,5 @@ Repo-ul de lucru e acum doar `atlas-seceta-2024` (`origin`); `main` pornește de
 - PR #1 a fost îmbinat înainte de commit-ul `c1563ba`; acesta a intrat în `main` separat, prin `59bb3a1`.
 - **Mediul:** `requirements.txt` are versiuni fixate pentru pachetele importate direct, plus `hda` și `pytest`. `.venv` nu mai exista pe PC, deci versiunile nu vin din `pip freeze`, ci din lista de fișiere a `.venv`-ului original din arhiva `gisday2026.tar.xz` (14.11.2026); dependențele indirecte nu sunt fixate. Verificat 16.12.2026 într-un `.venv` nou, Python 3.12.10: **86 passed**. Opt teste cer fonturile Inter (`scripts/get_fonts.py`).
 - **Modelul 04 (D41):** rulat din nou cu `scripts/run_nb.py`, codul neschimbat; R² ≈ 0 în ambele grupe. Control: în același mediu, celulele 3–5 pe ținta veche (`124b679`) refac exact vechiul `model_metrics.json`, deci diferența vine doar din scoaterea grupului incert.
+- **CI:** `.github/workflows/tests.yml` (ubuntu, Python 3.12) instalează `requirements.txt`, aduce fonturile Inter și rulează `pytest` la fiecare push; badge în README, pentru `main`.
 - Rămâne: descrierea și topics pe GitHub; release v1.0 + DOI Zenodo.
