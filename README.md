@@ -110,7 +110,7 @@ Checking changed the outcome three times:
 
 Evidence, all in Romanian:
 - [`DECIZII.md`](DECIZII.md): 41 technical decisions, with date and source
-- [`ppt/_audit/audit.md`](ppt/_audit/audit.md): 51 claims checked against the files on disk
+- [`ppt/_audit/audit.md`](ppt/_audit/audit.md): 51 claims in the November 2026 slides, checked against the files on disk at that time (its terrain-model rows refer to the first run)
 - [`STATUS.md`](STATUS.md): every stage, its proof, and what remains unverified
 
 The questions I'd expect from a reviewer, with my answers, are in [`docs/qa.md`](docs/qa.md) (English and Romanian).
