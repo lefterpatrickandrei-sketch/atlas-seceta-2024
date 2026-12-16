@@ -44,7 +44,7 @@ As a sanity check, not as validation. INS gives yield in tonnes per hectare for 
 
 ### 10. "Can someone reproduce this from the repo?"
 
-Mostly. The notebooks and scripts are there in order, every decision is logged in DECIZII.md, and all 86 tests pass. What you need yourself: a Copernicus account to download HR-VPP, about 3.5 GB, and an Earth Engine project. Gaps I know of: the Sentinel-2 background image for one figure has no script, and the videos aren't in git because of their size.
+Mostly. The notebooks and scripts are there in order, every decision is logged in DECIZII.md, and all 86 tests pass. What you need yourself: a Copernicus account to download HR-VPP, about 3.5 GB, and an Earth Engine project. Gaps I know of: the Sentinel-2 background image for one figure has no script, and the full-size videos aren't in git, only smaller versions.
 
 ---
 
@@ -88,4 +88,4 @@ Ca verificare de bun-simț, nu ca validare. INS dă randament în tone la hectar
 
 ### 10. „Poate cineva să refacă rezultatul din repo?"
 
-În mare parte, da. Notebook-urile și scripturile sunt în ordine, fiecare decizie e în DECIZII.md și toate cele 86 de teste trec. Ce îți trebuie: un cont Copernicus pentru HR-VPP, cam 3,5 GB, și un proiect Earth Engine. Goluri pe care le știu: imaginea Sentinel-2 de fundal pentru o figură nu are script, iar video-urile nu sunt în git din cauza mărimii.
+În mare parte, da. Notebook-urile și scripturile sunt în ordine, fiecare decizie e în DECIZII.md și toate cele 86 de teste trec. Ce îți trebuie: un cont Copernicus pentru HR-VPP, cam 3,5 GB, și un proiect Earth Engine. Goluri pe care le știu: imaginea Sentinel-2 de fundal pentru o figură nu are script, iar video-urile la mărimea originală nu sunt în git, doar versiuni mai mici.

@@ -6,7 +6,8 @@ From April to September 2024, southern Oltenia (Romania) got 72% of its normal r
 
 I compared 11,048 fields with their own past using Copernicus satellite data. Spring-sown crops lost about 30% of their seasonal productivity. Autumn-sown crops lost between 0 and 18%, depending on the reference years.
 
-**Live map:** https://lefterpatrickandrei-sketch.github.io/atlas-seceta-2024/?lang=en
+**Live map:** https://lefterpatrickandrei-sketch.github.io/atlas-seceta-2024/?lang=en  
+**Slides with video:** https://lefterpatrickandrei-sketch.github.io/atlas-seceta-2024/slides/
 
 ![Map of southern Oltenia: change in vegetation productivity per field in 2024. Spring-sown crops have a median loss of 30%, autumn-sown crops 0 to 18%.](data/out/final/map_en.png)
 
@@ -139,7 +140,7 @@ Notebooks run in order (`notebooks/00` → `04`), then the scripts in `scripts/`
 - You need a Copernicus account for HR-VPP (24 files, about 3.5 GB) and an Earth Engine project. Credentials go in `.env` (see `.env.example`).
 - `pip install -r requirements.txt` (Python 3.12), then `python scripts/get_fonts.py` for the Inter fonts the figures and 8 of the tests use.
 - `python -m pytest tests -q` runs 86 tests; all pass.
-- Known gaps: the Sentinel-2 background image for `parcele_ftw.png` has no script in the repo, and the videos are not in git because of their size.
+- Known gaps: the Sentinel-2 background image for `parcele_ftw.png` has no script in the repo, and the full-size videos are not in git (720p versions are in `web/slides/`).
 
 [`data/out/README.md`](data/out/README.md) lists every output file and whether it is a result, an intermediate step or a negative result kept on purpose.
 
