@@ -89,3 +89,7 @@ Repo-ul de lucru e acum doar `atlas-seceta-2024` (`origin`); `main` pornește de
 - **WEkEO `.env`:** tokenul din `.env` a expirat (`401 Unauthorized`), iar autentificarea cu user/parolă a returnat `500` la `identity/gettoken` (nu blochează nimic acum, deoarece toate cele 8 rastere HR-VPP 2017–2024 și SLF 2021 sunt deja descărcate și verificate pe disc).
 - **LUCAS 2018:** fișierul PDF din `Downloads` nu a putut fi șters din `Downloads` (fiind deschis în alt proces), dar a fost copiat complet în `data/private/`.
 - **Consumul Earth Engine** nu a fost măsurat (se verifică în Cloud Console → Quotas).
+
+## Portofoliu (D40, 16.12.2026)
+- Gata: `README.md` în engleză, `docs/qa.md` (10 întrebări, EN + RO), `LICENSE` (MIT pentru cod).
+- Rămâne: modelul 04 rulat din nou pe cele 11.048 de parcele (acum 11.965, cu grupul incert); descrierea și topics pe GitHub; release v1.0 + DOI Zenodo.
