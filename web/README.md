@@ -4,6 +4,8 @@ Hartă web pentru telefon: pierderea de productivitate a vegetației în 2024, p
 
 **Adresa:** https://lefterpatrickandrei-sketch.github.io/atlas-seceta-2024/
 
+**English version:** https://lefterpatrickandrei-sketch.github.io/atlas-seceta-2024/?lang=en (aceeași pagină; textele sunt traduse în `index.html`, datele rămân aceleași).
+
 **Uz necomercial.** Parcelele provin dintr-un model publicat pentru uz necomercial (vezi „Atribuiri și restricții”).
 
 ## Ce arată
