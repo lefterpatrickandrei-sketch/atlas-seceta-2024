@@ -1,0 +1,6 @@
+# Ce nu intră în arhiva release-urilor (GitHub și Zenodo); fișierele rămân în repo.
+ppt/Atlasul* export-ignore
+ppt/GIS* export-ignore
+ppt/PROMPT_GEMINI_PPT.md export-ignore
+docs/conversatie_gemini export-ignore
+ppt/_preview export-ignore

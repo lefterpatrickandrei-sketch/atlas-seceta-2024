@@ -84,7 +84,7 @@ Repo-ul de lucru e acum doar `atlas-seceta-2024` (`origin`); `main` pornește de
 - **FTW:** 6.702 parcele (38,4%) au goluri interioare; pe `parcele_ftw.png` se văd ca mici contururi în interiorul câmpurilor.
 - **`labels.csv` nu respectă criteriul (D36)** și rămâne în repo ca atare. `data/out/validare_parcele_gresite.csv` se sprijină pe aceste etichete și nu are valoare; ștergerea lui cere acordul lui Patrick.
 - **Prezentările, `ppt/_audit/` și rândul de consum din `fisa_tehnica.md` arată încă prima rulare a modelului 04** (11.965 de parcele, R² 0,003 / 0,006). Concluzia e aceeași.
-- **Fișierul străin** `CUserslefpaDownloadsQGIS-AI.txt` (conținea doar o cale) a fost șters pe 10.11.2026, cu acordul lui Patrick.
+- **Fișierul străin** `C…DownloadsQGIS-AI.txt` (conținea doar o cale) a fost șters pe 10.11.2026, cu acordul lui Patrick.
 - **Sfârșitul sezonului (07):** pe tot non-arabilul, anii V105 au EOSD cu 17 zile mai devreme decât anii V101, dar pe non-arabilul stabil (1.267 de parcele cu vegetație permanentă) saltul e −0,5 zile, deci nu e un efect general de versiune. Manualul (§2.1) spune doar că 2017–2019 „pot fi filtrați împreună”, ca cerință, nu că așa s-a procesat. Pe toamnă, saltul de 5–6 săptămâni dintre 2019 și 2020 rămâne neexplicat. EOSD are față de observațiile de teren o abatere de −11 zile și RMSD de 22 de zile (manual, validare): datele absolute sunt orientative, diferențele mai puțin afectate. Sezonul 1 e primul cronologic, nu neapărat cel principal.
 - **WEkEO `.env`:** tokenul din `.env` a expirat (`401 Unauthorized`), iar autentificarea cu user/parolă a returnat `500` la `identity/gettoken` (nu blochează nimic acum, deoarece toate cele 8 rastere HR-VPP 2017–2024 și SLF 2021 sunt deja descărcate și verificate pe disc).
 - **LUCAS 2018:** fișierul PDF din `Downloads` nu a putut fi șters din `Downloads` (fiind deschis în alt proces), dar a fost copiat complet în `data/private/`.
@@ -106,4 +106,5 @@ Repo-ul de lucru e acum doar `atlas-seceta-2024` (`origin`); `main` pornește de
 - README: pierderea de 23,5–34,4% e pentru testele din tabel; cu QFLAG = 10 iese 36,5%, pe doar 2.024 de parcele. Costul e „fără cost suplimentar” (Colab e inclus în Google AI Pro), nu zero.
 - **Prezentarea pe web:** https://lefterpatrickandrei-sketch.github.io/atlas-seceta-2024/slides/ (`web/slides/`, 6,9 MB), legată din harta web și din README. Testată local la 390 px și pe ecran mare; ambele video-uri pornesc.
 - **Zenodo e pornit pentru repo:** webhook activ din 16.12.2026, 16:03 UTC (răspuns 202). Orice release publicat primește de acum DOI permanent.
+- **Pregătit pentru v1.0.0:** `.gitattributes` scoate din arhiva release-ului prezentările vechi în română, miniaturile lor, promptul și conversația Gemini (186 → 73 MB); fișierele rămân în repo.
 - Rămâne: release v1.0, doar cu acordul lui Patrick.
