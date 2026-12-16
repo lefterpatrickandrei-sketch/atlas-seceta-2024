@@ -10,7 +10,7 @@ I compared 11,048 fields with their own past using Copernicus satellite data. Sp
 
 ![Map of southern Oltenia: change in vegetation productivity per field in 2024. Spring-sown crops have a median loss of 30%, autumn-sown crops 0 to 18%.](data/out/final/map_en.png)
 
-The data are open, and the processing ran at zero cost on Google Earth Engine, Colab and a local PC, in Python (geopandas, rasterio, LightGBM).
+The data are open, and the processing had no extra cost: Google Earth Engine (non-commercial), Colab (included in a Google AI Pro subscription) and a local PC, in Python (geopandas, rasterio, LightGBM).
 
 For a method review, start with [How solid is the 30%?](#how-solid-is-the-30) and the [reviewer questions](docs/qa.md). To run it yourself, go to [Reproducing](#reproducing).
 
@@ -87,7 +87,7 @@ On these sandy soils an autumn crop produces far more biomass than a spring crop
 | NDVI threshold 0.35 / 0.40 / 0.45 | 28.3 / 30.1 / 31.3% | +1.9 / −0.2 / −1.2% |
 | Only good-quality HR-VPP pixels (QFLAG ≥ 7) | 30.2% | 1.5% |
 
-The spring loss stays between 23.5% and 34.4% in every test. The autumn result depends on the reference years, which is why it is reported as a range. Scripts: `scripts/loss_ci.py`, `robustete_referinta.py`, `loss_leave_one_year.py`, `loss_prag_ndvi.py`, `loss_qflag.py`.
+The spring loss stays between 23.5% and 34.4% in all of these tests. Keeping only the highest-quality pixels (QFLAG = 10) gives 36.5%, but on just 2,024 fields, so I don't use it. The autumn result depends on the reference years, which is why it is reported as a range. Scripts: `scripts/loss_ci.py`, `robustete_referinta.py`, `loss_leave_one_year.py`, `loss_prag_ndvi.py`, `loss_qflag.py`.
 
 ## What didn't work, and why it stays in
 
@@ -162,7 +162,7 @@ data/out/final/   final maps and charts
 web/              interactive map (GitHub Pages)
 tests/            pytest suite
 docs/qa.md        reviewer questions and answers
-ppt/              slides (Romanian) and the number audit
+ppt/              slides (English; Romanian originals) and the number audit
 ```
 
 ## Licences and credits
