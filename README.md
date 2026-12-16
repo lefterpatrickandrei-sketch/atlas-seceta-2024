@@ -1,6 +1,6 @@
 # Drought impact on crops in southern Oltenia, 2024: a field-by-field analysis
 
-In summer 2024, southern Oltenia (Romania) got about 72% of its normal rainfall and 23 days above 35 °C. I wanted to know how much the crops actually lost, field by field, and what explains the differences between fields.
+In summer 2024, southern Oltenia (Romania) got 72% of its normal rainfall and 23 days above 35 °C. I wanted to know how much the crops actually lost, field by field, and what explains the differences between fields.
 
 Everything here uses open European data and ran at zero cost (Google Earth Engine, Colab, a local PC).
 
@@ -17,78 +17,150 @@ Everything here uses open European data and ran at zero cost (Google Earth Engin
 | Spring crops (maize, sunflower, soy) | 4,973 | **30%** (24–30% depending on the reference years) |
 | Autumn crops (wheat, barley, rapeseed) | 6,075 | **0–18%** depending on the reference years |
 
-With the official reference (2017–2023), the 95% confidence interval of the spring median is 27–34% (bootstrap on 5 km blocks). The range in the table is a different uncertainty: what happens when the reference years change (2017–2023: 30%; 2021–2023: 29%; 2020–2023: 24%). Autumn is much more sensitive to that choice, so I report it as a range, not as zero.
+With the official reference (2017–2023), the 95% confidence interval of the spring median is 27–34% (bootstrap on 5 km blocks). The range in the table is a different uncertainty: what happens when the reference years change. Autumn is much more sensitive to that choice, so I report it as a range, not as zero.
 
 National provisional statistics (INS, March 2025) show the same pattern: maize −29%, sunflower −37%, wheat −1%. INS measures yield per county and the atlas measures vegetation productivity per field, so this is a consistency check, not a validation.
 
-The difference comes down to timing. In 2024 the vegetation season ended earlier than usual, by about 10 days for spring crops when compared with the same product version (2021–2023), and earlier still for autumn crops, which had mostly finished before the July–August heat. These are end-of-season dates from HR-VPP, not harvest dates, and they differ from field observations by about 22 days (product manual), so the differences matter more than the exact dates.
+The difference comes down to timing. In 2024 the vegetation season ended earlier than usual: by about 10 days for spring crops when compared with the same product version (2021–2023), and earlier still for autumn crops, which had mostly finished before the July–August heat. These are end-of-season dates from HR-VPP, not harvest dates, and they differ from field observations by about 22 days (product manual), so the differences matter more than the exact dates.
 
-## Study area and data
+## Key numbers
 
-- 1,690 km² between Sadova, Bechet, Dăbuleni and Corabia, down to the Danube, processed in Stereo 70 (EPSG:3844)
+| | |
+|---|---|
+| Study area | 1,690 km² between Sadova, Bechet, Dăbuleni and Corabia, down to the Danube |
+| Fields extracted | 17,466 (≥ 0.5 ha, 826.5 km²) |
+| Arable fields | 13,237 |
+| Fields with a comparable history | 11,048 |
+| Rainfall, April–September 2024 | 266 mm vs. 370 mm normal (1991–2020, ERA5-Land) |
+| Max. temperature, June–August | +3.4 / +4.3 / +3.8 °C above normal |
+| Days with Tmax ≥ 35 °C | 23 (normal: 5.8), 13 of them in July |
+
+## Data
+
 - Sentinel-2 (10 m): two cloud-free scenes, 12 April and 11 July 2024
 - Copernicus HR-VPP: seasonal productivity (TPROD) and end-of-season date (EOSD), 2017–2024
-- ERA5-Land for weather, Sentinel-1 for the irrigation test
-- Copernicus DEM, SoilGrids, OpenStreetMap canals for the terrain model
+- ERA5-Land for weather, Sentinel-1 (34 passes) for the irrigation test
+- Copernicus DEM, ISRIC SoilGrids, OpenStreetMap canals for the terrain model
+- JRC EUCROPMAP 2022 for the arable mask and to check the crop groups
+
+All outputs are in Stereo 70 (EPSG:3844); the web map alone uses EPSG:4326.
 
 ## Method
 
-1. **Field boundaries.** Fields of The World segmentation on Sentinel-2 gave 17,466 fields ≥ 0.5 ha; 13,237 are arable after masking with JRC EUCROPMAP 2022.
-2. **Crop group.** April NDVI with a 0.40 threshold separates spring from autumn crops; 93.7% agreement with EUCROPMAP. 1,036 uncertain fields were excluded.
-3. **Productivity.** HR-VPP TPROD for each field and year.
-4. **Like-for-like baseline.** Each field is compared only with past years when it had the same crop group, with at least two such years (11,048 fields).
+```mermaid
+flowchart LR
+    A[Sentinel-2<br/>April + July 2024] --> B[Fields of The World<br/>17,466 fields]
+    B --> C[EUCROPMAP mask<br/>13,237 arable]
+    C --> D[April NDVI ≥ 0.40<br/>spring / autumn group]
+    E[HR-VPP TPROD<br/>2017–2024] --> F
+    D --> F[Like-for-like loss<br/>11,048 fields]
+```
+
+1. **Field boundaries.** Fields of The World segmentation on Sentinel-2, fields under 0.5 ha removed.
+2. **Arable mask.** JRC EUCROPMAP 2022.
+3. **Crop group.** April NDVI with a 0.40 threshold separates spring from autumn crops. Against EUCROPMAP 2022 the groups agree in 93.7% of fields; that check is for 2022 only. 1,036 uncertain fields (NDVI between 0.38 and 0.45, or fodder crops) were excluded.
+4. **Like-for-like baseline.** Each field is compared only with past years when it had the same crop group, with at least two such years.
 5. **Loss.** `LOSS = 1 − TPROD_2024 / median(TPROD_2017–2023, same group)`
 
 ### Why like-for-like matters
 
 On these sandy soils an autumn crop produces far more biomass than a spring crop. Field 10,771 had a spring crop in 2024 (TPROD 491). Against the average of all its years (1,062, including wheat years) it would show a 54% loss. Against its other spring-crop years (493) the loss is 0%.
 
+## How solid is the 30%?
+
+| Test | Spring | Autumn |
+|---|---|---|
+| Official reference 2017–2023 (95% CI, block bootstrap) | 30.1% (26.6–33.8) | −0.2% (−3.7…+2.6) |
+| Reference 2020–2023 | 23.5% | 4.6% |
+| Reference 2021–2023, same HR-VPP version as 2024 | 28.8% | 18.5% |
+| Leave one reference year out | 28.0–34.4% | −3.6…+3.2% |
+| NDVI threshold 0.35 / 0.40 / 0.45 | 28.3 / 30.1 / 31.3% | +1.9 / −0.2 / −1.2% |
+| Only good-quality HR-VPP pixels (QFLAG ≥ 7) | 30.2% | 1.5% |
+
+The spring result holds under every test. The autumn result depends on the reference years, which is why it is reported as a range. Scripts: `scripts/loss_ci.py`, `robustete_referinta.py`, `loss_leave_one_year.py`, `loss_prag_ndvi.py`, `loss_qflag.py`.
+
 ## What didn't work, and why it stays in
 
-**Terrain and soil don't explain the losses within a season.** A LightGBM model with 11 variables (elevation, slope, soil texture and carbon, wind exposure, distance to canals, field size, baseline productivity), validated with spatial block cross-validation on 82 blocks of 5 × 5 km, reaches R² = 0.003 for spring crops and 0.006 for autumn crops. The apparent overall R² of 0.086 only reflects the gap between the two seasons. The model ran on 11,965 fields, before the uncertain crop group was removed from the target, and has not been rerun since.
+**Terrain and soil don't explain the losses within a season.** A LightGBM model with 11 variables (elevation, slope, soil texture and carbon, wind exposure, distance to canals, field size, crop group, baseline productivity), validated with spatial block cross-validation (GroupKFold on 82 blocks of 5 × 5 km), reaches R² = 0.003 for spring crops and 0.006 for autumn crops, barely above a baseline that always predicts the mean of the training blocks. The apparent overall R² of 0.086 only reflects the gap between the two seasons. Two limits: the 5 km block size was set in advance, not derived from the spatial autocorrelation of the data; and the model ran on 11,965 fields, before the uncertain crop group was removed from the target, and has not been rerun since.
 
-**Irrigation can't be detected this way.** I flagged a VV backscatter increase ≥ 1.5 dB in dry 12-day windows as irrigation. As a placebo, I ran the same rule on autumn stubble that was already harvested and certainly not irrigated: it "found" irrigation on 3.91% of it, versus 3.40% of growing crops. The signal is soil roughness and tillage, not water, so the layer is not on the map.
+**Irrigation can't be detected this way.** I flagged a VV backscatter increase ≥ 1.5 dB in dry 12-day windows as irrigation. As a placebo, I ran the same rule on autumn stubble that was already harvested and not irrigated: it "found" irrigation on 3.91% of it, versus 3.40% of growing crops. The signal follows soil roughness and tillage, not water, so the layer is not on the map. The placebo isn't perfect either: stubble fields are also ploughed, and valid dry windows exist almost only in August.
 
-**Product version change.** HR-VPP switched from V101 to V105 between 2020 and 2021. On 1,267 stable non-arable control fields, V105 reads 7.4% higher. Recomputing with V105 years only (2021–2023) gives a spring-crop loss of 28.8%, so the spring result holds. The autumn result does not: it rises to 18.5%, which is why autumn is reported as a range.
+**Product version change.** HR-VPP switched from V101 to V105 between 2020 and 2021. On 1,267 stable non-arable control fields, V105 reads 7.4% higher. Recomputing with V105 years only gives a spring loss of 28.8%, so the spring result holds; autumn rises to 18.5%.
 
 ## How I used AI
 
-Claude and Gemini, working as coding agents in Antigravity, wrote most of the code. I chose the questions, designed the validation and checked every number before it went into the results. Checking changed the outcome three times:
+Claude and Gemini, working as coding agents in Antigravity, wrote most of the code. I chose the questions, designed the validation and checked every number before it went into the results.
+
+```mermaid
+flowchart LR
+    P[Me: question,<br/>criteria] --> A[Agents write code]
+    A --> R[Earth Engine / Colab / PC<br/>run it]
+    R --> C{Me: check<br/>the numbers}
+    C -- wrong --> A
+    C -- accepted --> L[DECIZII.md + STATUS.md + git]
+```
+
+Checking changed the outcome three times:
 
 1. The agent first measured loss on raw NDVI. I switched to seasonal productivity (HR-VPP TPROD).
 2. The automatic comparison mixed maize years with wheat years. I added the like-for-like constraint.
 3. The agent produced an irrigation layer that looked valid. I required the placebo test, and it failed.
 
-All 39 technical decisions are logged in [`DECIZII.md`](DECIZII.md) (in Romanian). The questions I'd expect from a reviewer, with my answers, are in [`docs/qa.md`](docs/qa.md).
+Evidence, all in Romanian:
+- [`DECIZII.md`](DECIZII.md): 40 technical decisions, with date and source
+- [`ppt/_audit/audit.md`](ppt/_audit/audit.md): 51 claims checked against the files on disk
+- [`STATUS.md`](STATUS.md): every stage, its proof, and what remains unverified
+
+The questions I'd expect from a reviewer, with my answers, are in [`docs/qa.md`](docs/qa.md) (English and Romanian).
 
 ## Limitations
 
-- Field boundaries come from a model, not from the cadastre or APIA records.
+- Field boundaries come from a model, not from the cadastre or APIA records; 38% of them have small interior holes.
 - Only two crop groups, from a single NDVI threshold; no species-level classification.
+- TPROD is vegetation productivity, not yield in t/ha.
 - SoilGrids (250 m) is too coarse to separate neighbouring fields.
 - The INS figures used for comparison are provisional and measure a different quantity.
-- 38% of the extracted fields have small interior holes.
 - One season, one region.
 
 ## Reproducing
 
-Notebooks and scripts run in order, and all 86 tests pass (`pytest tests`). You need a Copernicus account for HR-VPP (24 files, about 3.5 GB) and an Earth Engine project. Two known gaps: the Sentinel-2 background image for `parcele_ftw.png` has no script in the repo, and the videos are not in git because of their size.
+Notebooks run in order (`notebooks/00` → `04`), then the scripts in `scripts/` and `render/`. Tools: ftw-tools 1.4.3, torchgeo 0.7.2, LightGBM 4.7.0, SHAP 0.54.1.
+
+- You need a Copernicus account for HR-VPP (24 files, about 3.5 GB) and an Earth Engine project. Credentials go in `.env` (see `.env.example`).
+- `python -m pytest tests -q` runs 86 tests. Four of them need the WEkEO client (`hda`), which is not yet in `requirements.txt`; versions are not yet pinned.
+- Known gaps: the Sentinel-2 background image for `parcele_ftw.png` has no script in the repo, and the videos are not in git because of their size.
+
+What each file in `data/out/` is (deliverable, intermediate, or negative result kept on purpose) is listed in [`data/out/README.md`](data/out/README.md).
+
+## Glossary
+
+- **HR-VPP:** Copernicus High Resolution Vegetation Phenology and Productivity, 10 m, Europe-wide.
+- **TPROD:** total seasonal productivity, the area under the season's vegetation index curve.
+- **EOSD:** end-of-season date, when vegetation drops below 15% of the season's amplitude. Not the harvest date.
+- **Stereo 70 (EPSG:3844):** Romania's national projection.
+- **Spatial block cross-validation:** fields in the same 5 × 5 km block are always together in either training or testing, so the model can't score well by memorising neighbours.
 
 ## Repository
 
 ```
+notebooks/        processing steps, 00 to 04
+scripts/          robustness tests, diagnostics, web data
+render/           figures and videos
+data/out/         results (see data/out/README.md)
 data/out/final/   final maps and charts
-scripts/          processing scripts
-notebooks/        analysis notebooks
-web/              interactive map
-ppt/              slides (Romanian) and the number audit (ppt/_audit/audit.md)
-DECIZII.md        decision log (Romanian)
+web/              interactive map (GitHub Pages)
+tests/            pytest suite
+docs/qa.md        reviewer questions and answers
+ppt/              slides (Romanian) and the number audit
 ```
 
 ## Licences and credits
 
 - Code: MIT (see [`LICENSE`](LICENSE))
-- Copernicus CLMS HR-VPP and C3S ERA5-Land © European Union
+- Copernicus CLMS HR-VPP and C3S ERA5-Land © European Union; Sentinel-1/2 data: contains modified Copernicus Sentinel data (2024)
+- Copernicus DEM GLO-30, provided under COPERNICUS by the European Union and ESA
+- JRC EUCROPMAP 2022 (Ghassemi et al. 2024, *Scientific Data* 11)
+- ISRIC SoilGrids (CC BY 4.0)
 - Fields of The World model: CC BY-NC 4.0, so the field boundaries and everything derived from them are for non-commercial use only
 - OpenStreetMap contributors (ODbL)
 

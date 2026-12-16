@@ -1,6 +1,6 @@
-# GIS Day 2026: Atlasul secetei din 2024 — sudul Olteniei
+# Atlasul secetei din 2024 — sudul Olteniei
 
-Proiect separat de StratumRO. Răspunde în română. Prezentarea e pe 18.11.2026.
+Proiect separat de StratumRO. Răspunde în română. Faza GIS Day 2026 s-a încheiat; din 16.12.2026 repo-ul e proiect de portofoliu (D40): README-ul public e în engleză, iar metodologia nu se schimbă fără acordul lui Patrick.
 
 ## La pornire
 Citește, în ordine: `STATUS.md`, `DECIZII.md`, `AGENT_BRIEF.md`.
