@@ -2,15 +2,17 @@
 
 [![tests](https://github.com/lefterpatrickandrei-sketch/atlas-seceta-2024/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/lefterpatrickandrei-sketch/atlas-seceta-2024/actions/workflows/tests.yml)
 
-In summer 2024, southern Oltenia (Romania) got 72% of its normal rainfall and 23 days above 35 °C. I wanted to know how much the crops actually lost, field by field, and what explains the differences between fields.
+From April to September 2024, southern Oltenia (Romania) got 72% of its normal rainfall, and the summer had 23 days at or above 35 °C. I wanted to know how much the crops lost, field by field, and what explains the differences between fields.
 
-Everything here uses open European data and ran at zero cost (Google Earth Engine, Colab, a local PC).
+I compared 11,048 fields with their own past using Copernicus satellite data. Spring-sown crops lost about 30% of their seasonal productivity. Autumn-sown crops lost between 0 and 18%, depending on the reference years.
 
-**Live map:** https://lefterpatrickandrei-sketch.github.io/atlas-seceta-2024/
+**Live map:** https://lefterpatrickandrei-sketch.github.io/atlas-seceta-2024/?lang=en
 
-![Loss of seasonal productivity per field, summer 2024](data/out/final/harta_erou.png)
+![Map of southern Oltenia: change in vegetation productivity per field in 2024. Spring-sown crops have a median loss of 30%, autumn-sown crops 0 to 18%.](data/out/final/map_en.png)
 
-*Figure labels are in Romanian.*
+The data are open, and the processing ran at zero cost on Google Earth Engine, Colab and a local PC, in Python (geopandas, rasterio, LightGBM).
+
+For a method review, start with [How solid is the 30%?](#how-solid-is-the-30) and the [reviewer questions](docs/qa.md). To run it yourself, go to [Reproducing](#reproducing).
 
 ## Main result
 
@@ -21,9 +23,15 @@ Everything here uses open European data and ran at zero cost (Google Earth Engin
 
 With the official reference (2017–2023), the 95% confidence interval of the spring median is 27–34% (bootstrap on 5 km blocks). The range in the table is a different uncertainty: what happens when the reference years change. Autumn is much more sensitive to that choice, so I report it as a range, not as zero.
 
-National provisional statistics (INS, March 2025) show the same pattern: maize −29%, sunflower −37%, wheat −1%. INS measures yield per county and the atlas measures vegetation productivity per field, so this is a consistency check, not a validation.
+National yields from the Romanian statistics institute (INS, TEMPO tables updated in June 2026) show the same pattern. This is a consistency check, not a validation: INS measures yield in t/ha for the whole country, the atlas measures vegetation productivity per field.
 
-The difference comes down to timing. In 2024 the vegetation season ended earlier than usual: by about 10 days for spring crops when compared with the same product version (2021–2023), and earlier still for autumn crops, which had mostly finished before the July–August heat. These are end-of-season dates from HR-VPP, not harvest dates, and they differ from field observations by about 22 days (product manual), so the differences matter more than the exact dates.
+| National yield in 2024 | vs. 2023 | vs. the 2017–2023 mean |
+|---|---|---|
+| Maize | −28.9% | −46.8% |
+| Sunflower | −35.1% | −49.8% |
+| Wheat | −1.5% | −5.7% |
+
+The likely reason for the gap between the two groups is timing. In 2024 the vegetation season ended earlier than usual: by about 10 days for spring crops when compared with the same product version (2021–2023), and earlier still for autumn crops, which had mostly finished before the July–August heat. These are end-of-season dates from HR-VPP, not harvest dates, and they differ from field observations by about 22 days (product manual), so the differences matter more than the exact dates.
 
 ## Key numbers
 
@@ -79,13 +87,13 @@ On these sandy soils an autumn crop produces far more biomass than a spring crop
 | NDVI threshold 0.35 / 0.40 / 0.45 | 28.3 / 30.1 / 31.3% | +1.9 / −0.2 / −1.2% |
 | Only good-quality HR-VPP pixels (QFLAG ≥ 7) | 30.2% | 1.5% |
 
-The spring result holds under every test. The autumn result depends on the reference years, which is why it is reported as a range. Scripts: `scripts/loss_ci.py`, `robustete_referinta.py`, `loss_leave_one_year.py`, `loss_prag_ndvi.py`, `loss_qflag.py`.
+The spring loss stays between 23.5% and 34.4% in every test. The autumn result depends on the reference years, which is why it is reported as a range. Scripts: `scripts/loss_ci.py`, `robustete_referinta.py`, `loss_leave_one_year.py`, `loss_prag_ndvi.py`, `loss_qflag.py`.
 
 ## What didn't work, and why it stays in
 
-**Terrain and soil don't explain the losses within a season.** A LightGBM model with 11 variables (elevation, slope, soil texture and carbon, wind exposure, distance to canals, field size, crop group, baseline productivity), validated with spatial block cross-validation (GroupKFold on 82 blocks of 5 × 5 km), reaches R² = 0.000 for spring crops and 0.004 for autumn crops. The errors are almost the same as for a baseline that always predicts the group mean of the training blocks (RMSE 0.442 vs. 0.443 for spring, 0.486 vs. 0.487 for autumn). The apparent overall R² of 0.097 only reflects the gap between the two seasons. The model ran on 11,044 fields: the 11,048 with a loss value, minus four without soil data. One limit: the 5 km block size was set in advance, not derived from the spatial autocorrelation of the data.
+**Terrain and soil don't explain the losses within a season.** A LightGBM model with 11 variables (elevation, slope, soil texture and carbon, wind exposure, distance to canals, field size, crop group, baseline productivity), validated with spatial block cross-validation (GroupKFold on 82 blocks of 5 × 5 km), reaches R² = 0.000 for spring crops and 0.004 for autumn crops. The errors are almost the same as for a baseline that always predicts the group mean of the training blocks (RMSE 0.442 vs. 0.443 for spring, 0.486 vs. 0.487 for autumn). The apparent overall R² of 0.097 only reflects the gap between the two seasons. The model ran on 11,044 fields: the 11,048 with a loss value, minus four without soil data. What separates fields within the same season is still unexplained. One limit: the 5 km block size was set in advance, not derived from the spatial autocorrelation of the data.
 
-**Irrigation can't be detected this way.** I flagged a VV backscatter increase ≥ 1.5 dB in dry 12-day windows as irrigation. As a placebo, I ran the same rule on autumn stubble that was already harvested and not irrigated: it "found" irrigation on 3.91% of it, versus 3.40% of growing crops. The signal follows soil roughness and tillage, not water, so the layer is not on the map. The placebo isn't perfect either: stubble fields are also ploughed, and valid dry windows exist almost only in August.
+**Irrigation can't be detected this way.** I flagged a VV backscatter increase ≥ 1.5 dB in dry 12-day windows as irrigation. As a placebo, I ran the same rule on autumn stubble that was already harvested and not irrigated: it "found" irrigation on 3.91% of it, versus 3.40% of growing crops. The rule can't tell water from other changes in the soil surface, so the layer is not on the map. Tillage is a plausible cause, but I have no field data to confirm it. The placebo isn't perfect either: stubble fields are also ploughed, and valid dry windows exist almost only in August.
 
 **Product version change.** HR-VPP switched from V101 to V105 between 2020 and 2021. On 1,267 stable non-arable control fields, V105 reads 7.4% higher. Recomputing with V105 years only gives a spring loss of 28.8%, so the spring result holds; autumn rises to 18.5%.
 
@@ -121,7 +129,7 @@ The questions I'd expect from a reviewer, with my answers, are in [`docs/qa.md`]
 - Only two crop groups, from a single NDVI threshold; no species-level classification.
 - TPROD is vegetation productivity, not yield in t/ha.
 - SoilGrids (250 m) is too coarse to separate neighbouring fields.
-- The INS figures used for comparison are provisional and measure a different quantity.
+- The INS figures used for comparison measure a different quantity, over a different area.
 - One season, one region.
 
 ## Reproducing
@@ -133,7 +141,7 @@ Notebooks run in order (`notebooks/00` → `04`), then the scripts in `scripts/`
 - `python -m pytest tests -q` runs 86 tests; all pass.
 - Known gaps: the Sentinel-2 background image for `parcele_ftw.png` has no script in the repo, and the videos are not in git because of their size.
 
-What each file in `data/out/` is (deliverable, intermediate, or negative result kept on purpose) is listed in [`data/out/README.md`](data/out/README.md).
+[`data/out/README.md`](data/out/README.md) lists every output file and whether it is a result, an intermediate step or a negative result kept on purpose.
 
 ## Glossary
 
@@ -166,6 +174,9 @@ ppt/              slides (Romanian) and the number audit
 - ISRIC SoilGrids (CC BY 4.0)
 - Fields of The World model: CC BY-NC 4.0, so the field boundaries and everything derived from them are for non-commercial use only
 - OpenStreetMap contributors (ODbL)
+- Natural Earth (public domain), for the outline of Romania
+
+To cite this work, use "Cite this repository" on GitHub or [`CITATION.cff`](CITATION.cff).
 
 ## Author
 

@@ -23,6 +23,7 @@
   header { flex: none; padding: 10px 14px 8px; border-bottom: 1px solid var(--line); }
   h1 { margin: 0; font-size: 16px; line-height: 1.25; font-weight: 650; }
   header p { margin: 2px 0 0; font-size: 12px; color: var(--txt2); }
+  header a { color: var(--txt); }
   #harta { flex: 1 1 auto; position: relative; min-height: 0; }
   footer {
     flex: none; padding: 7px 14px calc(8px + env(safe-area-inset-bottom));
@@ -65,21 +66,21 @@
 </head>
 <body>
 <header>
-  <h1>Atlasul secetei din 2024 — sudul Olteniei</h1>
-  <p>GIS Day 2026 · atinge o parcelă pentru detalii</p>
+  <h1 id="titlu">Atlasul secetei din 2024 — sudul Olteniei</h1>
+  <p><span id="ajutor">Atinge o parcelă pentru detalii</span> · <a id="limba" href="?lang=en" hreflang="en" lang="en">English</a></p>
 </header>
 <main id="harta" aria-label="Harta pierderii de productivitate pe parcele">
   <details class="legenda" open>
     <summary id="legenda-titlu">Pierderea observată în 2024</summary>
     <ul id="legenda-clase"></ul>
     <ul id="legenda-gri" class="gri"></ul>
-    <p class="nota">„câștig” = 2024 peste mediana anilor comparabili</p>
+    <p id="nota" class="nota">„câștig” = 2024 peste mediana anilor comparabili</p>
   </details>
   <div id="stare" class="stare" role="status">Se încarcă parcelele…</div>
 </main>
 <footer>
-  <p><strong>Pierdere de productivitate a vegetației (HR-VPP TPROD) față de anii 2017–2023 cu același tip de cultură. Nu e recoltă în t/ha.</strong></p>
-  <p>Surse: Contains modified Copernicus Sentinel data 2024 · Generated using European Union's Copernicus Land Monitoring Service information (HR-VPP, modificat) ·
+  <p><strong id="explicatie">Pierdere de productivitate a vegetației (HR-VPP TPROD) față de anii 2017–2023 cu același tip de cultură. Nu e recoltă în t/ha.</strong></p>
+  <p id="surse">Surse: Contains modified Copernicus Sentinel data 2024 · Generated using European Union's Copernicus Land Monitoring Service information (HR-VPP, modificat) ·
      parcele Fields of The World (model CC BY-NC, uz necomercial) · EUCROPMAP 2022 © Uniunea Europeană, JRC (CC BY 4.0, folosit pentru masca de arabil).</p>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"
@@ -90,8 +91,34 @@
   const STIL = 'https://tiles.openfreemap.org/styles/dark';   // OpenFreeMap: gratuit, fără chei; atribuirea vine din stil
   const PAKO = { src: 'https://cdn.jsdelivr.net/npm/pako@2.1.0/dist/pako_inflate.min.js',
                  integrity: 'sha384-taEjHL+GUvC8IhXeCaTNUxz3O8ItsajGFLDFj4v/VJvM24HU36qP/6sRpuAGGfeT' };
-  const GRUP = { 1: 'primăvară', 2: 'toamnă' };
-  const NR = new Intl.NumberFormat('ro-RO', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const EN = new URLSearchParams(location.search).get('lang') === 'en';
+  const T = EN ? {
+    grup: { 1: 'spring-sown', 2: 'autumn-sown' }, pierdere: 'Loss', castig: ' (gain)', faraAn: 'Loss: no comparable past year',
+    incert: 'Crop group unclear: field not compared', nonArabil: 'Not arable: no loss calculated', cultura: 'Crop group 2024', suprafata: 'Area',
+    fisier: 'Open this page through a web server (http/https), not directly from the file.', eroareParcele: 'The fields could not be loaded.', eroareHarta: 'The map could not start.'
+  } : {
+    grup: { 1: 'primăvară', 2: 'toamnă' }, pierdere: 'Pierdere', castig: ' (câștig)', faraAn: 'Pierdere: fără an comparabil',
+    incert: 'Grup incert: parcela nu e comparată', nonArabil: 'Parcelă non-arabilă: fără pierdere calculată', cultura: 'Grup de cultură 2024', suprafata: 'Suprafață',
+    fisier: 'Deschide pagina printr-un server web (http/https), nu direct din fișier.', eroareParcele: 'Nu s-au putut încărca parcelele.', eroareHarta: 'Nu s-a putut porni harta.'
+  };
+  // Legenda vine în română din meta.json; în engleză se traduce textul, iar numerele dintre paranteze rămân cele din date
+  const LEGENDA_EN = [[/câștig/, 'gain'], [/Grup incert/, 'Crop group unclear'], [/Fără an comparabil/, 'No comparable year'], [/Non-arabil/, 'Not arable'],
+                      [/Pierderea observată în 2024/, 'Loss observed in 2024'], [/parcele cu referință/, 'fields with a reference'], [/(\d)\.(\d{3})/g, '$1,$2']];
+  const eticheta = (text) => (EN ? LEGENDA_EN.reduce((r, [din, inT]) => r.replace(din, inT), text) : text);
+  if (EN) {
+    document.documentElement.lang = 'en';
+    document.title = 'Atlas of the 2024 drought, southern Oltenia, Romania';
+    const texte = {
+      titlu: document.title, ajutor: 'Tap a field for details', nota: '“gain” = 2024 above the median of the comparable years', stare: 'Loading fields…',
+      explicatie: 'Loss of vegetation productivity (HR-VPP TPROD) compared with the 2017–2023 years when the field had the same crop group. This is not yield in t/ha.',
+      surse: "Sources: Contains modified Copernicus Sentinel data 2024 · Generated using European Union's Copernicus Land Monitoring Service information (HR-VPP, modified) · " +
+             'fields from Fields of The World (model CC BY-NC, non-commercial use) · EUCROPMAP 2022 © European Union, JRC (CC BY 4.0, used for the arable mask).'
+    };
+    for (const [id, text] of Object.entries(texte)) document.getElementById(id).textContent = text;
+    document.getElementById('harta').setAttribute('aria-label', 'Map of productivity loss per field');
+    Object.assign(document.getElementById('limba'), { href: './', hreflang: 'ro', lang: 'ro', textContent: 'Română' });
+  }
+  const NR = new Intl.NumberFormat(EN ? 'en-GB' : 'ro-RO', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const stare = document.getElementById('stare');
 
   function arata(mesaj) { stare.textContent = mesaj; stare.hidden = !mesaj; }
@@ -124,32 +151,32 @@
   }
 
   function legenda(meta) {
-    document.getElementById('legenda-titlu').textContent = meta.legenda_titlu;
+    document.getElementById('legenda-titlu').textContent = eticheta(meta.legenda_titlu);
     for (const clasa of meta.legenda) {
       const li = document.createElement('li');
       const simbol = document.createElement('span');
       simbol.className = 'simbol' + (clasa.tip === 'contur' ? ' contur' : '');
       if (clasa.tip === 'contur') simbol.style.borderColor = clasa.culoare; else simbol.style.background = clasa.culoare;
-      li.append(simbol, document.createTextNode(clasa.eticheta));
+      li.append(simbol, document.createTextNode(eticheta(clasa.eticheta)));
       document.getElementById(clasa.cod <= 5 ? 'legenda-clase' : 'legenda-gri').appendChild(li);
     }
   }
 
   function continut(p) {
     const randuri = [];
-    if (p.c <= 5) randuri.push(`Pierdere: ${numar(p.p)}%` + (p.p < 0 ? ' (câștig)' : ''));
-    else if (p.c === 6) randuri.push('Pierdere: fără an comparabil');
-    else if (p.c === 7) randuri.push('Grup incert: parcela nu e comparată');
-    else randuri.push('Parcelă non-arabilă: fără pierdere calculată');
-    if (p.c <= 6) randuri.push(`Grup de cultură 2024: ${GRUP[p.g]}`);
-    randuri.push(`Suprafață: ${numar(p.a)} ha`);
+    if (p.c <= 5) randuri.push(`${T.pierdere}: ${numar(p.p)}%` + (p.p < 0 ? T.castig : ''));
+    else if (p.c === 6) randuri.push(T.faraAn);
+    else if (p.c === 7) randuri.push(T.incert);
+    else randuri.push(T.nonArabil);
+    if (p.c <= 6) randuri.push(`${T.cultura}: ${T.grup[p.g]}`);
+    randuri.push(`${T.suprafata}: ${numar(p.a)} ha`);
     const div = document.createElement('div');
     for (const text of randuri) { const el = document.createElement('p'); el.textContent = text; div.appendChild(el); }
     return div;
   }
 
   async function porneste() {
-    if (location.protocol === 'file:') { arata('Deschide pagina printr-un server web (http/https), nu direct din fișier.'); return; }
+    if (location.protocol === 'file:') { arata(T.fisier); return; }
     const meta = await (await fetch('date/meta.json')).json();
     legenda(meta);
     const [w, s, e, n] = meta.incadrare;
@@ -170,8 +197,8 @@
     harta.on('load', async () => {
       try {
         const geo = await date;
-        const eticheta = harta.getStyle().layers.find((l) => l.type === 'symbol');
-        const sub = eticheta ? eticheta.id : undefined;   // parcelele stau sub denumirile de pe fundal
+        const simbol = harta.getStyle().layers.find((l) => l.type === 'symbol');
+        const sub = simbol ? simbol.id : undefined;   // parcelele stau sub denumirile de pe fundal
         harta.addSource('parcele', { type: 'geojson', data: geo, generateId: true, maxzoom: 15, tolerance: 0.3 });
         harta.addLayer({ id: 'parcele-umplere', type: 'fill', source: 'parcele', filter: ['<', ['get', 'c'], 8],
                          paint: { 'fill-color': culori, 'fill-opacity': 0.9 } }, sub);
@@ -197,13 +224,13 @@
         harta.once('idle', () => arata(''));
       } catch (err) {
         console.error(err);
-        arata('Nu s-au putut încărca parcelele.');
+        arata(T.eroareParcele);
       }
     });
     harta.on('error', (ev) => console.warn('hartă:', ev && ev.error ? ev.error.message : ev));
   }
 
-  porneste().catch((err) => { console.error(err); arata('Nu s-a putut porni harta.'); });
+  porneste().catch((err) => { console.error(err); arata(T.eroareHarta); });
 })();
 </script>
 </body>
