@@ -34,9 +34,9 @@ Because what mattered in 2024 was timing, not species. Wheat, barley and rapesee
 
 Both. They're different things, and my old README didn't say which is which. 27–34% is the 95% confidence interval of the median, from a bootstrap on 5 km blocks with the official reference. 24–30% is what you get when you change the reference years: 30% with 2017–2023, 29% with 2021–2023, 24% with 2020–2023. The first is uncertainty from sampling. The second is uncertainty from my method choices, and it's the more honest one to show.
 
-### 8. "The model used 11,965 fields, but only 11,048 are valid. Why?"
+### 8. "The map says the model used 11,965 fields, but only 11,048 are valid. Why?"
 
-The model ran before I took the uncertain crop group out of the target: the fields near the NDVI threshold and the fodder crops. So it trained on about 900 fields that aren't in the final loss map. I didn't rerun it. With an R² of 0.003 I don't expect a different conclusion, but I haven't proven it, and the figure says so in the footer. Rerunning it is on my list.
+That was the first run, before I took the uncertain crop group out of the target: the fields near the NDVI threshold and the fodder crops. So it trained on about 900 fields that aren't in the final loss map. I have since rerun it on the valid fields only, 11,044 of them, because four have no soil data. The conclusion is the same: R² is 0.000 for spring and 0.004 for autumn. The map and the model figure still show the first run.
 
 ### 9. "The INS check: how much do you rely on it?"
 
@@ -44,7 +44,7 @@ As a sanity check, not as validation. INS gives yield in tonnes per hectare for 
 
 ### 10. "Can someone reproduce this from the repo?"
 
-Mostly. The notebooks and scripts are there in order, every decision is logged in DECIZII.md, and there are 86 tests. What you need yourself: a Copernicus account to download HR-VPP, about 3.5 GB, and an Earth Engine project. Gaps I know of: four tests need the WEkEO client, which isn't in requirements.txt yet, and the versions aren't pinned; the Sentinel-2 background image for one figure has no script; the videos aren't in git because of their size. Pinning the environment is the next thing I'd fix.
+Mostly. The notebooks and scripts are there in order, every decision is logged in DECIZII.md, and all 86 tests pass. What you need yourself: a Copernicus account to download HR-VPP, about 3.5 GB, and an Earth Engine project. Gaps I know of: the Sentinel-2 background image for one figure has no script, and the videos aren't in git because of their size.
 
 ---
 
@@ -78,9 +78,9 @@ Pentru că în 2024 a contat calendarul, nu specia. Grâul, orzul și rapița se
 
 Amândouă. Sunt lucruri diferite, iar README-ul meu vechi nu spunea care e care. 27–34% e intervalul de încredere de 95% al medianei, din bootstrap pe blocuri de 5 km, cu referința oficială. 24–30% e ce obții când schimbi anii de referință: 30% cu 2017–2023, 29% cu 2021–2023, 24% cu 2020–2023. Primul e incertitudinea din eșantion. Al doilea e incertitudinea din alegerile mele de metodă, și pe ăsta e mai cinstit să-l arăt.
 
-### 8. „Modelul a folosit 11.965 de parcele, dar valide sunt 11.048. De ce?"
+### 8. „Pe hartă scrie că modelul a folosit 11.965 de parcele, dar valide sunt 11.048. De ce?"
 
-Modelul a rulat înainte să scot din țintă grupul incert: parcelele aproape de pragul NDVI și furajele. Deci s-a antrenat pe vreo 900 de parcele care nu sunt în harta finală. Nu l-am rulat din nou. Cu un R² de 0,003 nu mă aștept la altă concluzie, dar n-am demonstrat-o, iar figura scrie asta în subsol. E pe lista mea să-l refac.
+Aia a fost prima rulare, înainte să scot din țintă grupul incert: parcelele aproape de pragul NDVI și furajele. Deci s-a antrenat pe vreo 900 de parcele care nu sunt în harta finală. Între timp l-am rulat din nou doar pe cele valide, adică 11.044, pentru că la patru lipsesc datele de sol. Concluzia e aceeași: R² e 0,000 la primăvară și 0,004 la toamnă. Harta și figura modelului arată încă prima rulare.
 
 ### 9. „Verificarea cu INS: cât te bazezi pe ea?"
 
@@ -88,4 +88,4 @@ Ca verificare de bun-simț, nu ca validare. INS dă randament în tone la hectar
 
 ### 10. „Poate cineva să refacă rezultatul din repo?"
 
-În mare parte, da. Notebook-urile și scripturile sunt în ordine, fiecare decizie e în DECIZII.md și sunt 86 de teste. Ce îți trebuie: un cont Copernicus pentru HR-VPP, cam 3,5 GB, și un proiect Earth Engine. Goluri pe care le știu: patru teste au nevoie de clientul WEkEO, care încă nu e în requirements.txt, iar versiunile nu sunt fixate; imaginea Sentinel-2 de fundal pentru o figură nu are script; video-urile nu sunt în git din cauza mărimii. Primul lucru pe care l-aș repara e fixarea mediului.
+În mare parte, da. Notebook-urile și scripturile sunt în ordine, fiecare decizie e în DECIZII.md și toate cele 86 de teste trec. Ce îți trebuie: un cont Copernicus pentru HR-VPP, cam 3,5 GB, și un proiect Earth Engine. Goluri pe care le știu: imaginea Sentinel-2 de fundal pentru o figură nu are script, iar video-urile nu sunt în git din cauza mărimii.

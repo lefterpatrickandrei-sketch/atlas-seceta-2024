@@ -1,5 +1,7 @@
 # Drought impact on crops in southern Oltenia, 2024: a field-by-field analysis
 
+[![tests](https://github.com/lefterpatrickandrei-sketch/atlas-seceta-2024/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/lefterpatrickandrei-sketch/atlas-seceta-2024/actions/workflows/tests.yml)
+
 In summer 2024, southern Oltenia (Romania) got 72% of its normal rainfall and 23 days above 35 °C. I wanted to know how much the crops actually lost, field by field, and what explains the differences between fields.
 
 Everything here uses open European data and ran at zero cost (Google Earth Engine, Colab, a local PC).
@@ -81,7 +83,7 @@ The spring result holds under every test. The autumn result depends on the refer
 
 ## What didn't work, and why it stays in
 
-**Terrain and soil don't explain the losses within a season.** A LightGBM model with 11 variables (elevation, slope, soil texture and carbon, wind exposure, distance to canals, field size, crop group, baseline productivity), validated with spatial block cross-validation (GroupKFold on 82 blocks of 5 × 5 km), reaches R² = 0.003 for spring crops and 0.006 for autumn crops, barely above a baseline that always predicts the mean of the training blocks. The apparent overall R² of 0.086 only reflects the gap between the two seasons. Two limits: the 5 km block size was set in advance, not derived from the spatial autocorrelation of the data; and the model ran on 11,965 fields, before the uncertain crop group was removed from the target, and has not been rerun since.
+**Terrain and soil don't explain the losses within a season.** A LightGBM model with 11 variables (elevation, slope, soil texture and carbon, wind exposure, distance to canals, field size, crop group, baseline productivity), validated with spatial block cross-validation (GroupKFold on 82 blocks of 5 × 5 km), reaches R² = 0.000 for spring crops and 0.004 for autumn crops. The errors are almost the same as for a baseline that always predicts the group mean of the training blocks (RMSE 0.442 vs. 0.443 for spring, 0.486 vs. 0.487 for autumn). The apparent overall R² of 0.097 only reflects the gap between the two seasons. The model ran on 11,044 fields: the 11,048 with a loss value, minus four without soil data. One limit: the 5 km block size was set in advance, not derived from the spatial autocorrelation of the data. The map above and `model_negativ.png` still show the first run (11,965 fields, before the uncertain crop group was removed; R² = 0.003 and 0.006), which led to the same conclusion.
 
 **Irrigation can't be detected this way.** I flagged a VV backscatter increase ≥ 1.5 dB in dry 12-day windows as irrigation. As a placebo, I ran the same rule on autumn stubble that was already harvested and not irrigated: it "found" irrigation on 3.91% of it, versus 3.40% of growing crops. The signal follows soil roughness and tillage, not water, so the layer is not on the map. The placebo isn't perfect either: stubble fields are also ploughed, and valid dry windows exist almost only in August.
 
@@ -107,8 +109,8 @@ Checking changed the outcome three times:
 3. The agent produced an irrigation layer that looked valid. I required the placebo test, and it failed.
 
 Evidence, all in Romanian:
-- [`DECIZII.md`](DECIZII.md): 40 technical decisions, with date and source
-- [`ppt/_audit/audit.md`](ppt/_audit/audit.md): 51 claims checked against the files on disk
+- [`DECIZII.md`](DECIZII.md): 41 technical decisions, with date and source
+- [`ppt/_audit/audit.md`](ppt/_audit/audit.md): 51 claims in the November 2026 slides, checked against the files on disk at that time (its terrain-model rows refer to the first run)
 - [`STATUS.md`](STATUS.md): every stage, its proof, and what remains unverified
 
 The questions I'd expect from a reviewer, with my answers, are in [`docs/qa.md`](docs/qa.md) (English and Romanian).
@@ -127,7 +129,8 @@ The questions I'd expect from a reviewer, with my answers, are in [`docs/qa.md`]
 Notebooks run in order (`notebooks/00` → `04`), then the scripts in `scripts/` and `render/`. Tools: ftw-tools 1.4.3, torchgeo 0.7.2, LightGBM 4.7.0, SHAP 0.54.1.
 
 - You need a Copernicus account for HR-VPP (24 files, about 3.5 GB) and an Earth Engine project. Credentials go in `.env` (see `.env.example`).
-- `python -m pytest tests -q` runs 86 tests. Four of them need the WEkEO client (`hda`), which is not yet in `requirements.txt`; versions are not yet pinned.
+- `pip install -r requirements.txt` (Python 3.12), then `python scripts/get_fonts.py` for the Inter fonts the figures and 8 of the tests use.
+- `python -m pytest tests -q` runs 86 tests; all pass.
 - Known gaps: the Sentinel-2 background image for `parcele_ftw.png` has no script in the repo, and the videos are not in git because of their size.
 
 What each file in `data/out/` is (deliverable, intermediate, or negative result kept on purpose) is listed in [`data/out/README.md`](data/out/README.md).

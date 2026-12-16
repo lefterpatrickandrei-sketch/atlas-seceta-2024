@@ -55,7 +55,7 @@ Concluzie: că inferența a rulat pe Colab e susținut de script și de notebook
 | geopandas | 1.2.0 | `.venv` și `.venv-ftw` (PC) |
 | earthengine-api | 1.7.51 | `.venv` (PC) |
 
-`requirements.txt` nu fixează versiunile pentru lightgbm și shap; cele de mai sus sunt cele instalate acum pe PC.
+`requirements.txt` fixează din 16.12.2026 versiunile pachetelor folosite direct, aceleași ca în `.venv`-ul de mai sus.
 
 ## 5. Consumul de resurse
 
