@@ -127,7 +127,8 @@ The questions I'd expect from a reviewer, with my answers, are in [`docs/qa.md`]
 Notebooks run in order (`notebooks/00` → `04`), then the scripts in `scripts/` and `render/`. Tools: ftw-tools 1.4.3, torchgeo 0.7.2, LightGBM 4.7.0, SHAP 0.54.1.
 
 - You need a Copernicus account for HR-VPP (24 files, about 3.5 GB) and an Earth Engine project. Credentials go in `.env` (see `.env.example`).
-- `python -m pytest tests -q` runs 86 tests. Four of them need the WEkEO client (`hda`), which is not yet in `requirements.txt`; versions are not yet pinned.
+- `pip install -r requirements.txt` (Python 3.12), then `python scripts/get_fonts.py` for the Inter fonts the figures and 8 of the tests use.
+- `python -m pytest tests -q` runs 86 tests; all pass.
 - Known gaps: the Sentinel-2 background image for `parcele_ftw.png` has no script in the repo, and the videos are not in git because of their size.
 
 What each file in `data/out/` is (deliverable, intermediate, or negative result kept on purpose) is listed in [`data/out/README.md`](data/out/README.md).

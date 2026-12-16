@@ -1,17 +1,32 @@
-earthengine-api
-geopandas
-pyarrow
-shapely
-rasterio
-rasterstats
-lightgbm
-shap
-scikit-learn
-pystac-client
-planetary-computer
-matplotlib
-numpy
-scipy
-pillow
-nbformat
+# Python 3.12. Versiunile sunt cele din .venv-ul cu care s-au făcut rezultatele (copia din 14.11.2026).
+# Doar pachetele importate direct în cod; dependențele lor le alege pip.
+earthengine-api==1.7.51
+geopandas==1.2.0
+hda==2.40
+lightgbm==4.7.0
+matplotlib==3.11.2
+numpy==2.5.4
+pandas==3.1.1
+pillow==13.0.0
+planetary-computer==1.0.0
+pyarrow==26.0.1
+pyjwt==2.15.1
+pyproj==3.8.0
+pystac-client==0.9.1
+python-dotenv==1.2.4
+python-pptx==1.0.2
+rasterio==1.5.2
+rasterstats==0.21.0
+requests==2.34.2
+scikit-learn==1.9.1
+scipy==1.18.1
+shap==0.54.1
+shapely==2.2.0
+# scripts/run_nb.py
+ipykernel==7.4.0
+nbclient==0.11.0
+nbformat==5.11.1
+# teste
+pytest==9.2.0
 # ftw-tools se instalează separat în 02 (cere Python >=3.11,<3.13)
+# segno + zxing-cpp (scripts/qr_harta.py) și playwright (scripts/test_web.py): tot separat, vezi antetul scripturilor

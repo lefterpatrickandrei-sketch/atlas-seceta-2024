@@ -92,5 +92,6 @@ Repo-ul de lucru e acum doar `atlas-seceta-2024` (`origin`); `main` pornește de
 
 ## Portofoliu (D40, 16.12.2026)
 - Gata: `README.md` în engleză (cu tabelul de robustețe, cifrele de climă, creditele complete și limitele placebo-ului și ale blocurilor de 5 km), `docs/qa.md` (10 întrebări, EN + RO), `LICENSE` (MIT pentru cod), `data/out/README.md` (ce e rezultat, intermediar, negativ sau invalid).
-- Verificat 16.12.2026 pe o instalare curată: 82 din 86 de teste trec; cele 4 din `tests/test_wekeo.py` pică fiindcă `hda` lipsește din `requirements.txt`.
-- Rămâne: `requirements.txt` cu versiuni fixate și `hda` (din `pip freeze` în `.venv`); modelul 04 rulat din nou pe cele 11.048 de parcele (acum 11.965, cu grupul incert); descrierea și topics pe GitHub; release v1.0 + DOI Zenodo.
+- PR #1 a fost îmbinat înainte de commit-ul `c1563ba`; acesta a intrat în `main` separat, prin `59bb3a1`.
+- **Mediul:** `requirements.txt` are versiuni fixate pentru pachetele importate direct, plus `hda` și `pytest`. `.venv` nu mai exista pe PC, deci versiunile nu vin din `pip freeze`, ci din lista de fișiere a `.venv`-ului original din arhiva `gisday2026.tar.xz` (14.11.2026); dependențele indirecte nu sunt fixate. Verificat 16.12.2026 într-un `.venv` nou, Python 3.12.10: **86 passed**. Opt teste cer fonturile Inter (`scripts/get_fonts.py`).
+- Rămâne: modelul 04 rulat din nou pe cele 11.048 de parcele (acum 11.965, cu grupul incert); descrierea și topics pe GitHub; release v1.0 + DOI Zenodo.
