@@ -12,11 +12,11 @@ The AI wrote the code, but it doesn't know what I'm trying to get. I split the p
 
 ### 2. "Your soil and terrain model has an R² close to zero. Doesn't that just mean the model is bad?"
 
-No, and that's actually one of the results. I measured each field's loss against its own past years, so a sandy soil is already part of the comparison. I validated on 5 km blocks so the model couldn't cheat with neighbouring fields. What's left to explain isn't soil or terrain, it's timing: the autumn crops had mostly finished before the heat, the spring crops were caught in it. One honest limit: SoilGrids is 250 m, too coarse. With finer soil data the answer might change.
+No, and that's actually one of the results. I measured each field's loss against its own past years, so a sandy soil is already part of the comparison. I validated on 5 km blocks so the model couldn't cheat with neighbouring fields. The big difference is between the two crop groups, and the likely reason is timing: the autumn crops had mostly finished before the heat, the spring crops were caught in it. What separates fields inside the same group I haven't explained. Sowing date, variety or management could matter, and I have no data on them. One more limit: SoilGrids is 250 m, too coarse. With finer soil data the answer might change.
 
 ### 3. "Why did you drop the irrigation layer if you already computed it?"
 
-Because it failed the test. The rule said: if the radar signal goes up during a dry period, the field is irrigated. I ran the same rule on stubble that was already harvested, where nobody irrigates, and it found "irrigation" on 3.9% of it, against 3.4% of growing crops. So the radar sees ploughing and soil roughness, not water. Putting it on the map would have meant publishing false data. I'd rather say it doesn't work than show something nice and wrong.
+Because it failed the test. The rule said: if the radar signal goes up during a dry period, the field is irrigated. I ran the same rule on stubble that was already harvested, where nobody irrigates, and it found "irrigation" on 3.9% of it, against 3.4% of growing crops. So the rule can't tell water from other changes in the soil surface, ploughing for example. Putting it on the map would have meant publishing false data. I'd rather say it doesn't work than show something nice and wrong.
 
 ### 4. "Why AI-extracted fields and not APIA or the cadastre?"
 
@@ -40,7 +40,7 @@ That was the first run, before I took the uncertain crop group out of the target
 
 ### 9. "The INS check: how much do you rely on it?"
 
-As a sanity check, not as validation. INS gives yield in tonnes per hectare for whole counties. I measure vegetation productivity on fields in part of Dolj and Olt. Different quantity, different area. What matches is the pattern: nationally maize down 29%, sunflower about 35%, wheat about 1%. Spring crops hit, autumn crops not. The county numbers are rougher: maize in Olt is down 72%, far more than my area shows, and I wouldn't try to match that.
+As a sanity check, not as validation. INS gives yield in tonnes per hectare for whole counties. I measure vegetation productivity on fields in part of Dolj and Olt. Different quantity, different area. What matches is the pattern: nationally, against 2023, maize is down 29%, sunflower 35%, wheat 1.5%. Against the 2017–2023 mean, which is closer to my reference, maize is down 47%, sunflower 50%, wheat 6%. Spring crops hit hard, autumn crops much less. The county numbers are rougher: maize in Olt is down 72%, far more than my area shows, and I wouldn't try to match that.
 
 ### 10. "Can someone reproduce this from the repo?"
 
@@ -56,11 +56,11 @@ AI-ul a scris codul, dar el nu știe ce vreau să obțin. Eu am împărțit proi
 
 ### 2. „R² aproape zero. Nu înseamnă că ai un model prost?"
 
-Nu, și asta e chiar unul din rezultate. Am calculat pierderea fiecărei parcele față de propriii ei ani, deci solul nisipos e deja inclus în comparație. Am validat pe blocuri de cinci kilometri, ca modelul să nu trișeze cu parcelele vecine. Ce a rămas de explicat nu ține de sol sau relief, ține de calendar: culturile de toamnă se terminaseră în mare parte înainte de caniculă, cele de primăvară au prins-o în plin. O limită, spusă cinstit: SoilGrids are 250 de metri, prea grosier. Cu date de sol mai fine poate ar ieși altceva.
+Nu, și asta e chiar unul din rezultate. Am calculat pierderea fiecărei parcele față de propriii ei ani, deci solul nisipos e deja inclus în comparație. Am validat pe blocuri de cinci kilometri, ca modelul să nu trișeze cu parcelele vecine. Diferența mare e între cele două grupe de culturi, iar explicația probabilă e calendarul: culturile de toamnă se terminaseră în mare parte înainte de caniculă, cele de primăvară au prins-o în plin. Ce diferențiază parcelele din aceeași grupă nu am explicat. Pot conta data semănatului, soiul sau lucrările, dar nu am date despre ele. Încă o limită: SoilGrids are 250 de metri, prea grosier. Cu date de sol mai fine poate ar ieși altceva.
 
 ### 3. „De ce ai scos stratul de irigații, dacă l-ai calculat?"
 
-Pentru că n-a trecut testul. Regula zicea că dacă semnalul radar crește într-o perioadă fără ploaie, parcela e irigată. Am rulat aceeași regulă pe miriști deja recoltate, unde nu udă nimeni, și a găsit „irigații" la 3,9%, față de 3,4% pe culturi. Deci radarul vede aratul și rugozitatea solului, nu apa. Dacă îl puneam pe hartă, puneam date false. Prefer să spun că nu merge decât să arăt ceva frumos și greșit.
+Pentru că n-a trecut testul. Regula zicea că dacă semnalul radar crește într-o perioadă fără ploaie, parcela e irigată. Am rulat aceeași regulă pe miriști deja recoltate, unde nu udă nimeni, și a găsit „irigații" la 3,9%, față de 3,4% pe culturi. Deci regula nu deosebește apa de alte schimbări la suprafața solului, de exemplu aratul. Dacă îl puneam pe hartă, puneam date false. Prefer să spun că nu merge decât să arăt ceva frumos și greșit.
 
 ### 4. „De ce parcele extrase cu AI și nu din APIA sau cadastru?"
 
@@ -84,7 +84,7 @@ Aia a fost prima rulare, înainte să scot din țintă grupul incert: parcelele 
 
 ### 9. „Verificarea cu INS: cât te bazezi pe ea?"
 
-Ca verificare de bun-simț, nu ca validare. INS dă randament în tone la hectar pe tot județul. Eu măsor productivitatea vegetației pe parcele, într-o parte din Dolj și Olt. Altă mărime, altă zonă. Ce se potrivește e tiparul: la nivel național porumbul a scăzut cu 29%, floarea-soarelui cu vreo 35%, grâul cu vreo 1%. Primăvara lovită, toamna nu. Cifrele pe județe sunt mai grosiere: porumbul în Olt e −72%, mult peste ce arată zona mea, și n-aș încerca să le potrivesc.
+Ca verificare de bun-simț, nu ca validare. INS dă randament în tone la hectar pe tot județul. Eu măsor productivitatea vegetației pe parcele, într-o parte din Dolj și Olt. Altă mărime, altă zonă. Ce se potrivește e tiparul: la nivel național, față de 2023, porumbul a scăzut cu 29%, floarea-soarelui cu 35%, grâul cu 1,5%. Față de media 2017–2023, mai apropiată de referința mea, porumbul a scăzut cu 47%, floarea-soarelui cu 50%, grâul cu 6%. Primăvara lovită tare, toamna mult mai puțin. Cifrele pe județe sunt mai grosiere: porumbul în Olt e −72%, mult peste ce arată zona mea, și n-aș încerca să le potrivesc.
 
 ### 10. „Poate cineva să refacă rezultatul din repo?"
 
