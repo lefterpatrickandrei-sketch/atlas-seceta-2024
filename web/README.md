@@ -20,6 +20,7 @@ La atingerea unei parcele apar doar pierderea în %, grupul de cultură 2024 și
 |---|---|
 | `index.html` | Pagina: MapLibre GL JS 4.7.1 de pe jsDelivr, fixat cu hash SRI; stilul și codul sunt în pagină |
 | `date/parcele.geojson.gz` | 17.466 de parcele în EPSG:4326, GeoJSON comprimat gzip, 1,31 MB |
+| `slides/` | Prezentarea în engleză ca pagină web: 12 slide-uri (WebP) și 2 video-uri (720p), din `ppt/Drought atlas 2024 — EN.pptx` |
 | `date/meta.json` | Legenda și încadrarea zonei |
 | `.nojekyll` | Spune GitHub Pages să servească fișierele așa cum sunt |
 | `README.md` | Acest fișier |
