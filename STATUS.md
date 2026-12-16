@@ -91,5 +91,6 @@ Repo-ul de lucru e acum doar `atlas-seceta-2024` (`origin`); `main` pornește de
 - **Consumul Earth Engine** nu a fost măsurat (se verifică în Cloud Console → Quotas).
 
 ## Portofoliu (D40, 16.12.2026)
-- Gata: `README.md` în engleză, `docs/qa.md` (10 întrebări, EN + RO), `LICENSE` (MIT pentru cod).
-- Rămâne: modelul 04 rulat din nou pe cele 11.048 de parcele (acum 11.965, cu grupul incert); descrierea și topics pe GitHub; release v1.0 + DOI Zenodo.
+- Gata: `README.md` în engleză (cu tabelul de robustețe, cifrele de climă, creditele complete și limitele placebo-ului și ale blocurilor de 5 km), `docs/qa.md` (10 întrebări, EN + RO), `LICENSE` (MIT pentru cod), `data/out/README.md` (ce e rezultat, intermediar, negativ sau invalid).
+- Verificat 16.12.2026 pe o instalare curată: 82 din 86 de teste trec; cele 4 din `tests/test_wekeo.py` pică fiindcă `hda` lipsește din `requirements.txt`.
+- Rămâne: `requirements.txt` cu versiuni fixate și `hda` (din `pip freeze` în `.venv`); modelul 04 rulat din nou pe cele 11.048 de parcele (acum 11.965, cu grupul incert); descrierea și topics pe GitHub; release v1.0 + DOI Zenodo.

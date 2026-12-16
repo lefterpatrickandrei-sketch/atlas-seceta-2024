@@ -28,7 +28,7 @@ First I measured it. On 1,267 fields with permanent vegetation, where nothing sh
 
 ### 6. "Why only two crop groups and not the actual crop?"
 
-Because what mattered in 2024 was timing, not species. Wheat, barley and rapeseed finish early; maize, sunflower and soy grow through the summer. I split them with April NDVI at 0.40, which agrees 93.7% with the EU crop map. About a thousand fields near the threshold or with fodder crops I left out. I also moved the threshold to 0.35 and 0.45: spring loss stays between 28 and 31%. A model for the exact crop, like Galileo, would be the next step, but it wouldn't change the main answer.
+Because what mattered in 2024 was timing, not species. Wheat, barley and rapeseed finish early; maize, sunflower and soy grow through the summer. I split them with April NDVI at 0.40, which agrees 93.7% with the EU crop map for 2022. About a thousand fields near the threshold or with fodder crops I left out. I also moved the threshold to 0.35 and 0.45: spring loss stays between 28 and 31%. A model for the exact crop, like Galileo, would be the next step, but it wouldn't change the main answer.
 
 ### 7. "Is the spring range 24–30% or 27–34%?"
 
@@ -44,7 +44,7 @@ As a sanity check, not as validation. INS gives yield in tonnes per hectare for 
 
 ### 10. "Can someone reproduce this from the repo?"
 
-Mostly. The notebooks and scripts are there in order, every decision is logged in DECIZII.md, and all 86 tests pass. What you need yourself: a Copernicus account to download HR-VPP, about 3.5 GB, and an Earth Engine project. Two gaps I know of: the Sentinel-2 background image for one figure has no script in the repo, and the videos aren't in git because of their size. A step-by-step guide is the next thing I'd add.
+Mostly. The notebooks and scripts are there in order, every decision is logged in DECIZII.md, and there are 86 tests. What you need yourself: a Copernicus account to download HR-VPP, about 3.5 GB, and an Earth Engine project. Gaps I know of: four tests need the WEkEO client, which isn't in requirements.txt yet, and the versions aren't pinned; the Sentinel-2 background image for one figure has no script; the videos aren't in git because of their size. Pinning the environment is the next thing I'd fix.
 
 ---
 
@@ -72,7 +72,7 @@ Datele APIA pe parcele nu sunt publice, iar eu voiam ceva ce poate reface oricin
 
 ### 6. „De ce doar două grupe de culturi și nu cultura exactă?"
 
-Pentru că în 2024 a contat calendarul, nu specia. Grâul, orzul și rapița se termină devreme; porumbul, floarea-soarelui și soia cresc toată vara. Le-am despărțit cu NDVI din aprilie la pragul de 0,40, care se potrivește 93,7% cu harta europeană a culturilor. Cam o mie de parcele aproape de prag sau cu furaje le-am lăsat deoparte. Am mutat și pragul la 0,35 și 0,45: pierderea la primăvară rămâne între 28 și 31%. Un model pentru cultura exactă, gen Galileo, ar fi pasul următor, dar n-ar schimba răspunsul principal.
+Pentru că în 2024 a contat calendarul, nu specia. Grâul, orzul și rapița se termină devreme; porumbul, floarea-soarelui și soia cresc toată vara. Le-am despărțit cu NDVI din aprilie la pragul de 0,40, care se potrivește 93,7% cu harta europeană a culturilor din 2022. Cam o mie de parcele aproape de prag sau cu furaje le-am lăsat deoparte. Am mutat și pragul la 0,35 și 0,45: pierderea la primăvară rămâne între 28 și 31%. Un model pentru cultura exactă, gen Galileo, ar fi pasul următor, dar n-ar schimba răspunsul principal.
 
 ### 7. „Intervalul la primăvară e 24–30% sau 27–34%?"
 
@@ -88,4 +88,4 @@ Ca verificare de bun-simț, nu ca validare. INS dă randament în tone la hectar
 
 ### 10. „Poate cineva să refacă rezultatul din repo?"
 
-În mare parte, da. Notebook-urile și scripturile sunt în ordine, fiecare decizie e în DECIZII.md și toate cele 86 de teste trec. Ce îți trebuie: un cont Copernicus pentru HR-VPP, cam 3,5 GB, și un proiect Earth Engine. Două goluri pe care le știu: imaginea Sentinel-2 de fundal pentru o figură nu are script în repo, iar video-urile nu sunt în git din cauza mărimii. Un ghid pas cu pas e următorul lucru pe care l-aș adăuga.
+În mare parte, da. Notebook-urile și scripturile sunt în ordine, fiecare decizie e în DECIZII.md și sunt 86 de teste. Ce îți trebuie: un cont Copernicus pentru HR-VPP, cam 3,5 GB, și un proiect Earth Engine. Goluri pe care le știu: patru teste au nevoie de clientul WEkEO, care încă nu e în requirements.txt, iar versiunile nu sunt fixate; imaginea Sentinel-2 de fundal pentru o figură nu are script; video-urile nu sunt în git din cauza mărimii. Primul lucru pe care l-aș repara e fixarea mediului.
