@@ -107,4 +107,5 @@ Repo-ul de lucru e acum doar `atlas-seceta-2024` (`origin`); `main` pornește de
 - **Prezentarea pe web:** https://lefterpatrickandrei-sketch.github.io/atlas-seceta-2024/slides/ (`web/slides/`, 6,9 MB), legată din harta web și din README. Testată local la 390 px și pe ecran mare; ambele video-uri pornesc.
 - **Zenodo e pornit pentru repo:** webhook activ din 16.12.2026, 16:03 UTC (răspuns 202). Orice release publicat primește de acum DOI permanent.
 - **Pregătit pentru v1.0.0:** `.gitattributes` scoate din arhiva release-ului prezentările vechi în română, miniaturile lor, promptul și conversația Gemini (186 → 73 MB); fișierele rămân în repo.
-- Rămâne: release v1.0, doar cu acordul lui Patrick.
+- **v1.0.0 publicat (D42):** https://github.com/lefterpatrickandrei-sketch/atlas-seceta-2024/releases/tag/v1.0.0; Zenodo: versiunea 1.0.0 e `10.5281/zenodo.25299363`, DOI-ul pentru toate versiunile e `10.5281/zenodo.25299362` (folosit în README și `CITATION.cff`). Verificat: înregistrarea e publică, cu licența CC BY-NC 4.0, iar arhiva are aceleași fișiere ca tag-ul.
+- Nimic obligatoriu rămas. Opțional: ORCID la autor (se poate adăuga pe Zenodo fără versiune nouă).

@@ -7,6 +7,7 @@ abstract: >-
   The code is under the MIT licence. The field boundaries come from a Fields of The World model (CC BY-NC 4.0),
   so the boundaries and everything derived from them are for non-commercial use only.
 version: 1.0.0
+doi: 10.5281/zenodo.25299362
 date-released: 2026-12-16
 type: software
 authors:

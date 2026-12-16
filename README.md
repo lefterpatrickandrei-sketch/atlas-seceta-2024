@@ -1,6 +1,7 @@
 # Drought impact on crops in southern Oltenia, 2024: a field-by-field analysis
 
 [![tests](https://github.com/lefterpatrickandrei-sketch/atlas-seceta-2024/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/lefterpatrickandrei-sketch/atlas-seceta-2024/actions/workflows/tests.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25299362.svg)](https://doi.org/10.5281/zenodo.25299362)
 
 From April to September 2024, southern Oltenia (Romania) got 72% of its normal rainfall, and the summer had 23 days at or above 35 °C. I wanted to know how much the crops lost, field by field, and what explains the differences between fields.
 
@@ -118,7 +119,7 @@ Checking changed the outcome three times:
 3. The agent produced an irrigation layer that looked valid. I required the placebo test, and it failed.
 
 Evidence, all in Romanian:
-- [`DECIZII.md`](DECIZII.md): 41 technical decisions, with date and source
+- [`DECIZII.md`](DECIZII.md): 42 technical decisions, with date and source
 - [`ppt/_audit/audit.md`](ppt/_audit/audit.md): 51 claims in the November 2026 slides, checked against the files on disk at that time (the terrain model was rerun later, see D41)
 - [`STATUS.md`](STATUS.md): every stage, its proof, and what remains unverified
 
@@ -177,7 +178,7 @@ ppt/              slides (English; Romanian originals) and the number audit
 - OpenStreetMap contributors (ODbL)
 - Natural Earth (public domain), for the outline of Romania
 
-To cite this work, use "Cite this repository" on GitHub or [`CITATION.cff`](CITATION.cff).
+To cite this work, use "Cite this repository" on GitHub, [`CITATION.cff`](CITATION.cff) or the DOI [10.5281/zenodo.25299362](https://doi.org/10.5281/zenodo.25299362), which always points to the latest version.
 
 ## Author
 
