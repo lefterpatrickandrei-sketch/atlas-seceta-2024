@@ -34,9 +34,9 @@ Because what mattered in 2024 was timing, not species. Wheat, barley and rapesee
 
 Both. They're different things, and my old README didn't say which is which. 27–34% is the 95% confidence interval of the median, from a bootstrap on 5 km blocks with the official reference. 24–30% is what you get when you change the reference years: 30% with 2017–2023, 29% with 2021–2023, 24% with 2020–2023. The first is uncertainty from sampling. The second is uncertainty from my method choices, and it's the more honest one to show.
 
-### 8. "The model used 11,965 fields, but only 11,048 are valid. Why?"
+### 8. "The map says the model used 11,965 fields, but only 11,048 are valid. Why?"
 
-The model ran before I took the uncertain crop group out of the target: the fields near the NDVI threshold and the fodder crops. So it trained on about 900 fields that aren't in the final loss map. I didn't rerun it. With an R² of 0.003 I don't expect a different conclusion, but I haven't proven it, and the figure says so in the footer. Rerunning it is on my list.
+That was the first run, before I took the uncertain crop group out of the target: the fields near the NDVI threshold and the fodder crops. So it trained on about 900 fields that aren't in the final loss map. I have since rerun it on the valid fields only, 11,044 of them, because four have no soil data. The conclusion is the same: R² is 0.000 for spring and 0.004 for autumn. The map and the model figure still show the first run.
 
 ### 9. "The INS check: how much do you rely on it?"
 
@@ -78,9 +78,9 @@ Pentru că în 2024 a contat calendarul, nu specia. Grâul, orzul și rapița se
 
 Amândouă. Sunt lucruri diferite, iar README-ul meu vechi nu spunea care e care. 27–34% e intervalul de încredere de 95% al medianei, din bootstrap pe blocuri de 5 km, cu referința oficială. 24–30% e ce obții când schimbi anii de referință: 30% cu 2017–2023, 29% cu 2021–2023, 24% cu 2020–2023. Primul e incertitudinea din eșantion. Al doilea e incertitudinea din alegerile mele de metodă, și pe ăsta e mai cinstit să-l arăt.
 
-### 8. „Modelul a folosit 11.965 de parcele, dar valide sunt 11.048. De ce?"
+### 8. „Pe hartă scrie că modelul a folosit 11.965 de parcele, dar valide sunt 11.048. De ce?"
 
-Modelul a rulat înainte să scot din țintă grupul incert: parcelele aproape de pragul NDVI și furajele. Deci s-a antrenat pe vreo 900 de parcele care nu sunt în harta finală. Nu l-am rulat din nou. Cu un R² de 0,003 nu mă aștept la altă concluzie, dar n-am demonstrat-o, iar figura scrie asta în subsol. E pe lista mea să-l refac.
+Aia a fost prima rulare, înainte să scot din țintă grupul incert: parcelele aproape de pragul NDVI și furajele. Deci s-a antrenat pe vreo 900 de parcele care nu sunt în harta finală. Între timp l-am rulat din nou doar pe cele valide, adică 11.044, pentru că la patru lipsesc datele de sol. Concluzia e aceeași: R² e 0,000 la primăvară și 0,004 la toamnă. Harta și figura modelului arată încă prima rulare.
 
 ### 9. „Verificarea cu INS: cât te bazezi pe ea?"
 

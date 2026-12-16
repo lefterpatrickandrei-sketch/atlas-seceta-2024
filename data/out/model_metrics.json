@@ -1,44 +1,44 @@
 {
- "status": "rezultat negativ, nu se cartografiază",
+ "status": "rezultat negativ, nu se cartografiaz\u0103",
  "target": "hrvpp_tprod_lfl_rel",
- "r2_spatial": 0.086,
- "r2_folds_mean": 0.0856,
+ "r2_spatial": 0.0972,
+ "r2_folds_mean": 0.0963,
  "fold_r2": [
-  0.0493,
-  0.109,
-  0.1267,
-  0.1079,
-  0.035
+  0.0315,
+  0.1182,
+  0.1085,
+  0.0944,
+  0.1291
  ],
- "rmse": 0.468,
- "rmse_folds_mean": 0.4674,
+ "rmse": 0.4665,
+ "rmse_folds_mean": 0.4659,
  "fold_rmse": [
-  0.4527,
-  0.4379,
-  0.4587,
-  0.4818,
-  0.506
+  0.4965,
+  0.4389,
+  0.4394,
+  0.4826,
+  0.472
  ],
- "r2_baseline_mean": -0.0005,
- "rmse_baseline_mean": 0.4897,
+ "r2_baseline_mean": -0.0012,
+ "rmse_baseline_mean": 0.4913,
  "r2_by_group": {
-  "toamna": 0.0058,
-  "primavara": 0.0033
+  "toamna": 0.0039,
+  "primavara": -0.0001
  },
  "rmse_by_group": {
-  "toamna": 0.4899,
-  "primavara": 0.438
+  "toamna": 0.4858,
+  "primavara": 0.4418
  },
  "r2_baseline_by_group": {
-  "toamna": -0.0021,
-  "primavara": -0.0049
+  "toamna": -0.0011,
+  "primavara": -0.0055
  },
  "rmse_baseline_by_group": {
-  "toamna": 0.4918,
-  "primavara": 0.4398
+  "toamna": 0.487,
+  "primavara": 0.443
  },
- "n_parcels_train": 11965,
- "n_parcels_pred": 13230,
+ "n_parcels_train": 11044,
+ "n_parcels_pred": 12196,
  "n_blocks": 82,
  "factors": [
   "elev",
