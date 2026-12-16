@@ -2,9 +2,24 @@
   "title": "Drought impact on crops in southern Oltenia, 2024: a field-by-field analysis",
   "upload_type": "software",
   "description": "<p>Field-level loss of seasonal vegetation productivity (Copernicus HR-VPP TPROD) in southern Oltenia, Romania, in 2024. Each of 11,048 arable fields is compared with its own 2017–2023 years with the same crop group.</p><p><strong>Licences:</strong> the code is MIT. The field boundaries come from a Fields of The World model (CC BY-NC 4.0), so the boundaries and everything derived from them are for non-commercial use only. Source data keep their own licences; see README.md.</p><p>Contains modified Copernicus Sentinel data 2024. Generated using European Union's Copernicus Land Monitoring Service information.</p>",
-  "creators": [{"name": "Lefter, Patrick-Andrei", "affiliation": "USAMV Bucharest"}],
+  "creators": [
+    {
+      "name": "Lefter, Patrick-Andrei",
+      "affiliation": "USAMV Bucharest"
+    }
+  ],
   "access_right": "open",
   "license": "cc-by-nc-4.0",
   "language": "eng",
-  "keywords": ["drought", "Earth observation", "Copernicus", "HR-VPP", "Sentinel-2", "Sentinel-1", "agriculture", "Romania"]
+  "keywords": [
+    "drought",
+    "Earth observation",
+    "Copernicus",
+    "HR-VPP",
+    "Sentinel-2",
+    "Sentinel-1",
+    "agriculture",
+    "Romania"
+  ],
+  "version": "1.0.0"
 }
