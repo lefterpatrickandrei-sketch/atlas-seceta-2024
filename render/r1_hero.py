@@ -23,6 +23,7 @@ from common import (BG, GRID, LINE, MUTED, PW, PX0, TXT, TXT2, F, Layer, card, d
                     new_canvas, north_arrow, scale_bar, section_label)
 from gisday_config import AOI_BBOX, CRS, GEE_PROJECT, INTERIM, OUT, RAW  # noqa: E402
 from gisday_lib import overpass_elements  # noqa: E402
+from model_negativ import num  # noqa: E402
 
 MAP_X, MAP_Y, MAP_W, MAP_H = 64, 200, 1120, 664
 SS = 2                                  # supraeșantionare pentru margini curate
@@ -379,8 +380,10 @@ def main():
     d.text((x + 20, 640), 'Solul (SoilGrids 250 m), relieful, expunerea la vânt și distanța', font=F(18, 'SemiBold'), fill=TXT)
     d.text((x + 20, 666), 'la canale nu explică diferențele de pierdere în interiorul grupelor.', font=F(18, 'SemiBold'), fill=TXT)
     d.line((x + 20, 702, x + PW - 20, 702), fill=LINE, width=1)
-    d.text((x + 20, 714), 'R² spațial în interiorul grupelor ≈ 0 (primăvară 0,003 · toamnă 0,006)', font=F(15, 'Medium'), fill=TXT2)
-    d.text((x + 20, 738), 'Validare pe blocuri spațiale de 5 km (82 blocuri · 11.965 parcele · LightGBM).', font=F(14), fill=MUTED)
+    model = json.loads((OUT / 'model_metrics.json').read_text(encoding='utf-8'))
+    r2 = model['r2_by_group']
+    d.text((x + 20, 714), f"R² spațial în interiorul grupelor ≈ 0 (primăvară {num(r2['primavara'], 3)} · toamnă {num(r2['toamna'], 3)})", font=F(15, 'Medium'), fill=TXT2)
+    d.text((x + 20, 738), f"Validare pe blocuri spațiale de 5 km ({model['n_blocks']} blocuri · {fmt_int(model['n_parcels_train'])} parcele · LightGBM).", font=F(14), fill=MUTED)
 
     # Panou 3: încercarea de a vedea irigarea din radar (D30)
     card(img, (x, 790, x + PW, 996))

@@ -29,8 +29,7 @@ The PNG files directly in `data/out/` are working copies; the ones in `final/` a
 
 | File | Why it is not on the map |
 |---|---|
-| `model_metrics.json`, `vulnerability.parquet`, `vulnerability.gpkg`, `shap_importance.png` | Terrain model: spatial R² ≈ 0 within each crop group (D22). Rerun on 16 December 2026 on 11,044 fields, without the uncertain group (D41) |
-| `model_negativ.png` | Figure of the first run (11,965 fields, uncertain group included). Same conclusion; not redrawn. Panel 2 of `harta_erou.png` also quotes that run |
+| `model_metrics.json`, `vulnerability.parquet`, `vulnerability.gpkg`, `shap_importance.png`, `model_negativ.png` | Terrain model: spatial R² ≈ 0 within each crop group (D22). Rerun on 16 December 2026 on 11,044 fields, without the uncertain group (D41) |
 | `irrigation_2024.parquet`, `irrigation_2024.gpkg`, `irrigation_metrics.json`, `irrigation_labels.gpkg` | Sentinel-1 irrigation rule: failed the placebo test, not validated, not delivered (D30, D36) |
 | `pivots_2024.parquet`, `pivots_2024.gpkg` | 121 shapes found by geometry; only 6 are actually round (D31) |
 | `s1_transitions_2024.csv`, `s1_events_diagnostic.json`, `s1_events_diagnostic.png` | Radar diagnostics behind the placebo test |

@@ -28,7 +28,7 @@ def y_of(value):
 
 
 def num(value, nd):
-    sign = '−' if value < 0 else ''
+    sign = '−' if round(value, nd) < 0 else ''
     return f'{sign}{fmt_dec(abs(value), nd)}'
 
 
@@ -149,7 +149,7 @@ def main():
     draw_factors(img)
     draw_table(img, rows)
     d = ImageDraw.Draw(img)
-    d.text((64, 1008), f"Limită: modelul a rulat pe {fmt_int(m['n_parcels_train'])} de parcele arabile cu țintă și {m['n_blocks']} de blocuri de 5 km, înainte ca grupul incert să fie scos din țintă.", font=F(14), fill=MUTED)
+    d.text((64, 1008), f"Modelul a rulat pe {fmt_int(m['n_parcels_train'])} de parcele arabile cu țintă, fără grupul incert, și {m['n_blocks']} de blocuri de 5 km.", font=F(14), fill=MUTED)
     draw_footer(img, 'Contains modified Copernicus Sentinel data 2017–2024 · CLMS HR-VPP · ERA5-Land · SoilGrids · Copernicus DEM · © OpenStreetMap · Fields of The World')
     target = OUT / 'model_negativ.png'
     img.convert('RGB').save(target, optimize=True)
